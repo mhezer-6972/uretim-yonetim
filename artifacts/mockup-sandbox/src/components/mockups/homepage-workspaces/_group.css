@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --button-outline: rgba(20, 49, 78, .12);
+  --badge-outline: rgba(20, 49, 78, .08);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(23, 56, 88, .04);
+  --elevate-2: rgba(23, 56, 88, .08);
+  --background: 210 35% 95%;
+  --foreground: 215 37% 19%;
+  --border: 211 25% 87%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 37% 19%;
+  --card-border: 211 24% 87%;
+  --sidebar: 215 39% 14%;
+  --sidebar-foreground: 211 34% 88%;
+  --sidebar-border: 215 31% 24%;
+  --sidebar-primary: 198 69% 48%;
+  --sidebar-primary-foreground: 215 39% 12%;
+  --sidebar-accent: 215 33% 21%;
+  --sidebar-accent-foreground: 211 38% 95%;
+  --sidebar-ring: 198 69% 48%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 37% 19%;
+  --popover-border: 211 24% 87%;
+  --primary: 198 69% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 211 30% 91%;
+  --secondary-foreground: 215 35% 22%;
+  --muted: 210 29% 92%;
+  --muted-foreground: 214 16% 48%;
+  --accent: 181 47% 90%;
+  --accent-foreground: 193 60% 25%;
+  --destructive: 3 65% 47%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 211 24% 83%;
+  --ring: 198 69% 48%;
+  --chart-1: 201 91% 58%;
+  --chart-2: 169 55% 44%;
+  --chart-3: 35 91% 58%;
+  --chart-4: 267 51% 56%;
+  --chart-5: 3 73% 48%;
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-serif: 'Space Grotesk', sans-serif;
+  --app-font-mono: 'Space Mono', monospace;
+  --radius: .45rem;
+  --shadow-2xs: 0 1px 2px hsl(218 43% 15% / .03);
+  --shadow-xs: 0 2px 4px hsl(218 43% 15% / .04);
+  --shadow-sm: 0 4px 12px hsl(218 43% 15% / .06);
+  --shadow: 0 8px 24px hsl(218 43% 15% / .08);
+  --shadow-md: 0 12px 32px hsl(218 43% 15% / .1);
+  --shadow-lg: 0 18px 44px hsl(218 43% 15% / .12);
+  --shadow-xl: 0 28px 60px hsl(218 43% 15% / .15);
+  --shadow-2xl: 0 36px 70px hsl(218 43% 15% / .18);
+  --tracking-normal: 0em;
+  --spacing: .25rem;
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --primary-border: hsl(var(--primary));
+  --secondary-border: hsl(var(--secondary));
+  --muted-border: hsl(var(--muted));
+  --accent-border: hsl(var(--accent));
+  --destructive-border: hsl(var(--destructive));
+}
+
+.dark {
+  color-scheme: dark;
+  --background: 218 34% 12%;
+  --foreground: 212 35% 93%;
+  --border: 218 27% 27%;
+  --card: 218 35% 16%;
+  --card-foreground: 212 35% 93%;
+  --card-border: 218 27% 27%;
+  --sidebar: 220 42% 10%;
+  --sidebar-foreground: 213 35% 88%;
+  --sidebar-border: 218 33% 22%;
+  --sidebar-primary: 201 91% 58%;
+  --sidebar-primary-foreground: 220 43% 13%;
+  --sidebar-accent: 218 35% 20%;
+  --sidebar-accent-foreground: 211 38% 95%;
+  --sidebar-ring: 201 91% 58%;
+  --popover: 218 35% 16%;
+  --popover-foreground: 212 35% 93%;
+  --popover-border: 218 27% 27%;
+  --primary: 201 91% 58%;
+  --primary-foreground: 220 43% 13%;
+  --secondary: 218 30% 24%;
+  --secondary-foreground: 212 35% 93%;
+  --muted: 218 27% 22%;
+  --muted-foreground: 214 18% 65%;
+  --accent: 198 45% 24%;
+  --accent-foreground: 190 83% 92%;
+  --destructive: 3 73% 56%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 218 27% 33%;
+  --ring: 201 91% 58%;
+  --chart-1: 201 91% 58%;
+  --chart-2: 169 55% 50%;
+  --chart-3: 35 91% 62%;
+  --chart-4: 267 51% 65%;
+  --chart-5: 3 73% 58%;
+  --shadow-2xs: 0 1px 2px hsl(0 0% 0% / .15);
+  --shadow-xs: 0 2px 4px hsl(0 0% 0% / .2);
+  --shadow-sm: 0 4px 12px hsl(0 0% 0% / .22);
+  --shadow: 0 8px 24px hsl(0 0% 0% / .25);
+  --shadow-md: 0 12px 32px hsl(0 0% 0% / .28);
+  --shadow-lg: 0 18px 44px hsl(0 0% 0% / .3);
+  --shadow-xl: 0 28px 60px hsl(0 0% 0% / .34);
+  --shadow-2xl: 0 36px 70px hsl(0 0% 0% / .38);
+}
+
+.eyebrow {
+  color: hsl(var(--primary));
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.animate-rise {
+  animation: homepage-rise .45s ease-out both;
+}
+
+@keyframes homepage-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.workspace-link-card {
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+
+.workspace-link-card:hover {
+  transform: translateY(-3px);
+}
+
+.workspace-link-card:focus-visible {
+  outline: 3px solid #80d5f2;
+  outline-offset: 3px;
+}
+
+.workspace-switcher {
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  background: hsl(var(--card));
+  padding: 1.1rem;
+  box-shadow: 0 4px 14px hsl(215 39% 20% / .05);
+}
+
+.workspace-switcher-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .15rem .2rem 1rem;
+}
+
+.workspace-switcher-eyebrow {
+  color: hsl(var(--primary));
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.workspace-switcher-heading h2 {
+  margin-top: .25rem;
+  color: hsl(var(--foreground));
+  font-family: var(--app-font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.workspace-integrity {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  flex-shrink: 0;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  padding: .45rem .7rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.workspace-integrity > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3b9f78;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.workspace-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 174px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: .85rem;
+  background: #17314b;
+  padding: 1rem;
+  color: #f5f8fa;
+  text-decoration: none;
+  transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+
+.workspace-card::after {
+  position: absolute;
+  right: -38px;
+  bottom: -58px;
+  width: 150px;
+  height: 150px;
+  border: 1px solid color-mix(in srgb, var(--workspace-accent) 22%, transparent);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.workspace-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--workspace-accent) 55%, transparent);
+  background: #1c3a56;
+}
+
+.workspace-card:focus-visible {
+  outline: 3px solid var(--workspace-accent);
+  outline-offset: 3px;
+}
+
+.workspace-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(233, 242, 248, .62);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.workspace-card-arrow {
+  color: var(--workspace-accent);
+  transition: transform 200ms ease;
+}
+
+.workspace-card:hover .workspace-card-arrow {
+  transform: translate(2px, -2px);
+}
+
+.workspace-card-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  margin-top: .85rem;
+  border: 1px solid color-mix(in srgb, var(--workspace-accent) 36%, transparent);
+  border-radius: .7rem;
+  background: color-mix(in srgb, var(--workspace-accent) 12%, transparent);
+  color: var(--workspace-accent);
+}
+
+.workspace-card-title {
+  margin-top: .6rem;
+  font-family: var(--app-font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+
+.workspace-card-subtitle {
+  margin-top: .25rem;
+  color: rgba(233, 242, 248, .72);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.workspace-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-top: auto;
+  padding-top: .8rem;
+  color: rgba(233, 242, 248, .54);
+  font-size: 9px;
+}
+
+.workspace-card-foot > span {
+  color: var(--workspace-accent);
+  font-size: 15px;
+}
+
+.dark .workspace-switcher {
+  background: hsl(var(--card));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise { animation: none; }
+  .workspace-link-card,
+  .workspace-card,
+  .workspace-card-arrow { transition: none; }
+}
+
+@media (max-width: 720px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-card {
+    min-height: 155px;
+  }
+}
+
+@media (max-width: 460px) {
+  .workspace-switcher {
+    padding: .8rem;
+  }
+
+  .workspace-switcher-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .6rem;
+  }
+}

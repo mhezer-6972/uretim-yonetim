@@ -54,3 +54,29 @@ Thumbs.db
 
 # Private migration exports
 /exports/
+
+.vscode/
+
+# Environment secrets
+.env
+.env.*
+!.env.local.example
+
+# Private data and dependencies
+/backups/
+/exports/
+/node_modules/
+/dist/
+/.vscode/
+
+# Environment secrets
+.env
+.env.*
+!.env.local.example
+
+# Private data and dependencies
+/backups/
+/exports/
+/node_modules/
+/dist/
+/.vscode/

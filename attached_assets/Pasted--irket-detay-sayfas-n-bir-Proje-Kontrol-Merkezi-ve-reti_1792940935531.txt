@@ -1,0 +1,40 @@
+Şirket detay sayfasını bir Proje Kontrol Merkezi ve Üretim / Saha Yönetim Sistemi bağlamında sekme sekme açalım:
+
+Genel Bakış ve Sağlık Durumu (Overview Tab) Ortam & Bağlantı Statüsü: Şirketin Canlı (Production) mu yoksa Test ortamında mı çalıştığı, DB bağlantı latency (geikme) süresi ve aktif sunucu durumu.
+Veri Tabanı İstatistikleri: Şirket veri tabanının boyutu, son alınan Yedekleme (Backup) tarihi ve saat bilgisi.
+
+Özet Metrikler: Aktif çalışan sayısı, bağlı cihaz/terminal sayısı, o gün içerisinde sisteme yapılan toplam giriş ve tetiklenen iş emri/stok hareketi sayısı.
+
+Kullanıcı & Yetki Yönetimi (Users & Access) Etkin Çalışanlar Listesi: Ad-soyad, e-posta, sistemdeki rolü (Saha Koordinatörü, Depo Sorumlusu, Kalite Kontrolör, Yönetici).
+Etkin Olmayan Çalışanlar: Pasife çekilmiş hesaplar, pasif edilme nedeni ve tarihi.
+
+FVYS & Sistem Erişimi: Kullanıcının hangi mobil veya web modüllerine erişim yetkisi olduğu, cihaz bazlı eşleşme durumları.
+
+Şube ve Depo Konfigürasyonu (Branches & Warehouses) Şube Listesi: Şirkete bağlı fiziki lokasyonlar, adres ve iletişim bilgileri.
+Depo ve Adresleme Yapısı: Şubeye bağlı depolar (örneğin Emanet Depo, Ana Depo) ve bu depoların raflama/adresleme kırılımları.
+
+Sorumluluk Merkezleri: Muhasebe ve operasyonel süreçlerde kullanılan masraf ve sorumluluk merkezi eşleşmeleri.
+
+Entegrasyonlar ve Posta Kutusu (Integrations & Mail) E-Posta Servis Ayarları: Ekrandaki Bağlı / Yapılandırılmadı durumuna göre SMTP/IMAP ayarları, e-posta bildirim kuralları.
+Dış Sistem Entegrasyonları: Muhasebe/ERP yazılımları, e-Fatura/e-İrsaliye servisleri veya API anahtarları (API Keys / Webhooks).
+
+Denetim İzi ve Etkinlik Günlükleri (Audit Logs) Kullanıcı Hareketleri: Kim, ne zaman, hangi IP adresinden giriş yaptı ve hangi kayıt üzerinde değişiklik (Ekleme/Güncelleme/Silme) gerçekleştirdi.
+Hata & Sistem Logları: Şirket özelinde oluşan arka plan iş hataları, servis kesintileri veya e-posta gönderim hataları.
+
+Temel Şirket Kimlik Bilgileri: Şirket tam adı, şirket kodu (ör. FRM-01), oluşturulma tarihi (ör. 29 Eyl 2026) ve varsa vergi numarası/ticari sicil bilgileri.
+
+Ortam ve Veri Tabanı Durumu: Şirketin bağlı olduğu çalışma ortamının türü (Canlı veya Test ortamı) ve veri tabanının bağlantı sağlık durumu.
+
+Şube Yapısı ve Detayları: Şirkete tanımlı şube sayısı ve bu şubelerin adres, lokasyon veya yetki tanımları.
+
+Kullanıcı ve Çalışan Listesi:
+
+Etkin Çalışanlar: Sistemde aktif olan kullanıcıların/personelin listesi, rolleri ve erişim yetkileri.
+
+Etkin Olmayan Çalışanlar: Pasife alınmış veya ayrılmış kullanıcı kayıtları.
+
+E-Posta ve İletişim Yapılandırması: Posta kutusu entegrasyon durumu (ör. Bağlı veya Yapılandırılmadı durumu), SMTP/e-posta sunucu ayarları ve bildirim tercihleri.
+
+Sistem Etkinlik Günlükleri (Audit Logs): Şirket üzerinde gerçekleştirilen son işlemler, sisteme son giriş zamanı (ör. 25 Eki 2026 16:55) ve kullanıcı hareket geçmişi.
+
+Modül ve Entegrasyon Ayarları: Sol menüdeki yapıya uygun olarak şirketle ilişkili Stok/Sayım parametreleri, Veri yedekleme durumu ve FVYS (Üretim/Saha) kullanıcı yetkilendirmeleri.

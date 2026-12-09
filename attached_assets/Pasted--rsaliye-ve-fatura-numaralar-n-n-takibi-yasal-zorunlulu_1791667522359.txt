@@ -1,0 +1,39 @@
+İrsaliye ve fatura numaralarının takibi, yasal zorunluluklar (GİB - Gelir İdaresi Başkanlığı standartları) ve sistemdeki veri bütünlüğü (race condition/çakışma önleme) nedeniyle ERP sistemlerinin en hassas noktalarından biridir. FVYS (Üretim Yönetim Sistemi) projenizde bu süreci sorunsuz yönetmek için hem numara şablonlarını hem de veritabanı mimarisini belirli kurallara göre kurgulamalısınız.
+
+1. GİB Uyumlu Numaralandırma Standardı (E-Belge)
+Türkiye'deki e-Fatura, e-Arşiv ve e-İrsaliye sistemleri standart 16 haneli bir numara yapısı kullanır. Sisteminizi baştan bu yapıya uygun tasarlamanız ileride entegrasyon yaparken sizi büyük bir yükten kurtarır.
+
+Önek (3 Hane): Belgenin türünü veya şubeyi temsil eder. (Örn: FVS - Fatura, IRS - İrsaliye)
+
+Yıl (4 Hane): Belgenin düzenlendiği yıl. (Örn: 2026)
+
+Müteselsil Sıra Numarası (9 Hane): Her yıl 1'den (000000001) başlayan ve ardışık artan numara.
+
+Örnek Fatura No: FVS2026000000001
+
+Örnek İrsaliye No: IRS2026000000125
+
+2. Veritabanı Mimarisinde "Race Condition" (Çakışma) Önlemi
+Birden fazla kullanıcının aynı anda fatura kesmeye çalıştığı durumlarda iki kişiye aynı numaranın atanmasını (mükerrer kayıt) engellemek kritik bir adımdır. PostgreSQL kullanırken bunu yönetmenin en güvenli iki yolu vardır:
+
+Yöntem A (PostgreSQL Sequence): Her yıl ve her belge türü için özel bir veritabanı dizisi (sequence) oluşturun. NEXTVAL('fatura_seq_2026') fonksiyonu, iki işlem milisaniye farkla gelse bile asla aynı numarayı vermez.
+
+Yöntem B (Row-Level Locking): Numaratör tablosu oluşturup, numara çekerken SELECT ... FOR UPDATE mantığını kullanarak satırı kilitleyin. İşlem bitene kadar diğer kullanıcı bekletilir.
+
+3. İrsaliye ve Fatura İlişkiselliği (Veri Bütünlüğü)
+Bir siparişin sevkiyatı ve faturalandırılması her zaman birebir (1:1) olmaz. Bu nedenle veritabanı kurgusunda esnek bir ilişki (1:N veya N:N) kurulmalıdır:
+
+Parçalı Sevkiyat (1 Fatura, N İrsaliye): Müşteriye ay boyunca 4 farklı irsaliye (örn: IRS...01, IRS...02) ile mal gönderilmiş olabilir. Ay sonunda bu 4 irsaliye tek bir faturada (FVS...99) birleştirilebilmelidir. Veritabanında irsaliye tablonuzda bir fatura_id (Foreign Key) sütunu bulunmalı ve faturalanan irsaliyeler kilitlenmelidir.
+
+İrsaliyeli Fatura: Eğer sevkiyat anında direkt fatura kesiliyorsa, sistem irsaliye numarası üretmemeli, doğrudan e-Fatura veya e-Arşiv numarası ile hem sevkiyatı hem de finansal işlemi kapatmalıdır.
+
+4. Statü (Durum) Takibi
+Sisteminizde belgelerin hangi aşamada olduğunu izlemek için değişmez durum kodları (Enum veya Lookup Table) kullanın:
+
+Taslak (Draft): Numara henüz kesinleşmemiştir, geçici bir ID ile tutulur. Kullanıcı ürünleri ekleyip çıkarabilir.
+
+Resmileşti / Kesildi (Issued): Belgeye kalıcı sıra numarası (Örn: FVS2026...) atanır. Stoklar kesin olarak düşer (İrsaliye ise) veya cari hesaba borç yazılır (Fatura ise). Bu aşamadan sonra belge silinemez.
+
+İptal (Cancelled): Yasal olarak bir fatura/irsaliye sistemden "Delete" sorgusu ile silinmez. Sadece statüsü İptal olarak güncellenir ve tutarları sıfırlanır. Hatalı kesilen bir numara atlanmaz, sistemde iptal edilmiş olarak görünmesi şarttır.
+
+Faturalandı (Invoiced): İrsaliyenin faturaya dönüştürüldüğünü belirtir; mükerrer faturalandırmayı engeller.

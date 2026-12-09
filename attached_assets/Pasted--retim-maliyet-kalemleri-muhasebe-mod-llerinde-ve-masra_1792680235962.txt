@@ -1,0 +1,38 @@
+Üretim maliyet kalemleri, muhasebe modüllerinde ve masraf (sorumluluk) merkezlerinde doğru dağıtım yapabilmek için kendi içlerinde spesifik alt detaylara ayrılır.
+
+İşte bu üç ana kalemin detaylı kırılımları:
+
+1. Direkt İlk Madde ve Malzeme Giderleri (DİMMG)
+Ürünün fiziksel yapısına doğrudan giren, gözle görülebilen ve birim başına ne kadar tüketildiği net olarak ölçülebilen maliyetlerdir.
+
+Hammaddeler: Üretimin temel yapı taşları (Örn: Mobilya için ham sunta, tekstil için iplik, plastik enjeksiyon için polimer granül).
+
+Yarı Mamuller (Bileşenler): Dışarıdan hazır alınıp ürüne entegre edilen parçalar (Örn: Gömlek üretimi için düğme, makine için hazır motor veya rulman).
+
+Ana Ambalaj Malzemeleri: Ürünün ayrılmaz bir parçası olan ve satışa sunulduğu dış kaplar (Örn: Parfüm şişesi, içecek kutusu).
+
+2. Direkt İşçilik Giderleri (DİG)
+Ürünün imalatında bizzat makine başında çalışan veya montajı yapan operatörlerin işveren üzerindeki toplam maliyetidir. Sadece net maaşı değil, personelin oluşturduğu tüm yasal yükümlülükleri kapsar.
+
+Temel Ücretler: Üretim hattı operatörlerine ödenen brüt maaşlar.
+
+Yasal Kesinti ve Primler: SGK işveren payı ve işsizlik sigortası primleri.
+
+Fazla Mesai Ücretleri: Doğrudan ilgili siparişin veya iş emrinin yetiştirilmesi için yapılan mesai ödemeleri.
+
+Yan Haklar ve Sosyal Yardımlar: İlgili direkt üretim personeline yansıyan yol, yemek, ikramiye, asgari geçim indirimi (AGİ) veya özel sağlık sigortası giderleri.
+
+3. Genel Üretim Giderleri (GÜG)
+Üretim sahasında gerçekleşen ancak spesifik bir iş emrine veya tek bir ürüne doğrudan bağlanamayan "ortak havuz" giderleridir. Sorumluluk merkezleri yapısında en çok dağıtım anahtarına (oranlamaya) ihtiyaç duyulan alandır.
+
+Endirekt Malzemeler: Üretime yardımcı olan ancak ürüne doğrudan girmeyen malzemeler (Makine yağları, soğutma sıvıları, zımpara, maske, iş eldiveni, ambalaj kolisi ve streç filmler).
+
+Endirekt İşçilikler: Bizzat ürünü işlemeyen ancak üretimi destekleyen personelin maliyetleri (Kalite kontrol operatörleri, emanet depo sorumluları, forklift şoförleri, ustabaşılar, bakım-onarım teknisyenleri).
+
+Amortismanlar (Yıpranma Payları): Fabrika binası, üretim makineleri, CNC tezgahları ve lojistik araçların aylık yıpranma maliyetleri.
+
+Enerji ve Altyapı Giderleri: Fabrika sahasında tüketilen elektrik, su, doğalgaz ve basınçlı hava masrafları.
+
+Bakım ve Onarım Giderleri: Makinelerin periyodik bakımları, arıza durumunda dışarıdan alınan servis hizmetleri ve yedek parça maliyetleri.
+
+Diğer Dışarıdan Sağlanan Fayda ve Hizmetler: Fason üretim (dışarıya yaptırılan ara işlemler) giderleri, fabrika sigortaları, iş güvenliği (İSG) hizmetleri ve üretim sahası temizlik harcamaları.

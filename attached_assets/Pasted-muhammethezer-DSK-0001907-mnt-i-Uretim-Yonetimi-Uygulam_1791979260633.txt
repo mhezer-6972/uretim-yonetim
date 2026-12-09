@@ -1,0 +1,42 @@
+muhammethezer@DSK-0001907:/mnt/i/Uretim-Yonetimi-Uygulamasi$ mkdir -p backups/database
+pg_dump --format=custom --no-owner --no-privileges \
+  --dbname="$TEST_DATABASE_URL" \
+  --file="backups/database/test-before-schema-sync-$(date -u +%Y%m%dT%H%M%SZ).dump"
+
+DATABASE_URL="$TEST_DATABASE_URL" pnpm --filter @workspace/db run push
+pg_dump: error: could not translate host name "gh)6W)5@127.0.0.1" to address: Name or service not known
+
+> @workspace/db@0.0.0 push /mnt/i/Uretim-Yonetimi-Uygulamasi/lib/db
+> node ./scripts/push-safe.mjs
+
+Reading config file '/mnt/i/Uretim-Yonetimi-Uygulamasi/lib/db/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] Pulling schema from database...
+[⣯] Pulling schema from database...
+[⣟] Pulling schema from database...
+[⡿] Pulling schema from database...
+[⢿] Pulling schema from database...
+[⣻] Pulling schema from database...
+[✓] Pulling schema from database...
+ Warning  Found data-loss statements:
+· You're about to delete record_type column in operation_history table with 792 items
+· You're about to delete record_code column in operation_history table with 792 items
+
+THIS ACTION WILL CAUSE DATA LOSS AND CANNOT BE REVERTED
+
+Do you still want to push changes?
+Error: Interactive prompts require a TTY terminal (process.stdin.isTTY or process.stdout.isTTY is false). This can happen when running in CI, piped input, or non-interactive shells.
+    at render10 (/mnt/i/Uretim-Yonetimi-Uygulamasi/node_modules/.pnpm/drizzle-kit@0.31.10/node_modules/drizzle-kit/bin.cjs:1450:31)
+    at pgPush (/mnt/i/Uretim-Yonetimi-Uygulamasi/node_modules/.pnpm/drizzle-kit@0.31.10/node_modules/drizzle-kit/bin.cjs:82756:70)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Object.handler (/mnt/i/Uretim-Yonetimi-Uygulamasi/node_modules/.pnpm/drizzle-kit@0.31.10/node_modules/drizzle-kit/bin.cjs:92226:9)
+    at async run (/mnt/i/Uretim-Yonetimi-Uygulamasi/node_modules/.pnpm/drizzle-kit@0.31.10/node_modules/drizzle-kit/bin.cjs:91472:7)
+Error: Drizzle schema push failed (exit 0).
+    at pushSchema (file:///mnt/i/Uretim-Yonetimi-Uygulamasi/lib/db/scripts/push-safe.mjs:20:11)
+    at file:///mnt/i/Uretim-Yonetimi-Uygulamasi/lib/db/scripts/push-safe.mjs:25:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+/mnt/i/Uretim-Yonetimi-Uygulamasi/lib/db:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @workspace/db@0.0.0 push: `node ./scripts/push-safe.mjs`
+Exit status 1

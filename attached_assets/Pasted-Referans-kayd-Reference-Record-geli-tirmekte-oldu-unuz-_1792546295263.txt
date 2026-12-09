@@ -1,0 +1,31 @@
+Referans kaydı (Reference Record), geliştirmekte olduğunuz FVYS gibi ERP ve muhasebe yazılımlarında sistemin tutarlılığını ve izlenebilirliğini sağlayan yapı taşıdır. Yazılım mimarisinde ve muhasebede iki farklı, ancak çok kritik anlamda kullanılır:
+
+1. Kaynak Belge / İşlem İzi (Source Document Reference)
+Bir muhasebe fişinin (veya stok hareketinin) neden ve hangi olay sonucunda oluştuğunu gösteren izdir. Muhasebede hiçbir kayıt durduk yere atılamaz; arkasında mutlaka bir "referans evrak" veya "referans işlem" olmalıdır.
+
+Sizin üretim ve muhasebe entegrasyonunuzda bu şu anlama gelir:
+
+e-Fatura Referansı: Satış yaptınız ve bir muhasebe mahsup fişi oluştu. Bu fişin referans kaydı, kesilen e-Fatura'nın benzersiz numarası (ETTN) veya fatura tablosundaki invoice_id'dir.
+
+Üretim Fişi Referansı: Montaj bandında bir üretim tamamlandığında (BOM reçetesi çalıştığında) stoktan hammadde düşer ve muhasebede 710/150 hesapları çalışır. Bu muhasebe fişinin referans kaydı, Üretim İş Emri Numarası'dır.
+
+Veritabanındaki Yeri:
+journal_entries (Muhasebe Fişleri) tablonuzda genellikle polimorfik (çok biçimli) bir referans yapısı kurulur:
+
+ref_document_type: 'INVOICE', 'PRODUCTION_ORDER', 'MANUAL_ENTRY'
+
+ref_document_id: 1452 (İlgili tablonun ID'si)
+
+Bu sayede bir kullanıcı muhasebe fişini incelerken tek tıkla "Bu fiş hangi üretim emrinden gelmiş?" diyerek ilgili referans kaydına gidebilir.
+
+2. Temel Veri / Master Data (Reference Data)
+Sistemin günlük işlemleri yaparken sürekli dönüp "baktığı", nadiren değişen, diğer tabloları besleyen yapısal verilerdir.
+
+Bir önceki adımda eklediğiniz Sorumluluk Merkezleri (Cost Centers) birer referans kaydıdır.
+
+Hesap Planı (Chart of Accounts), Birimler (Adet, Kg, Litre), Vergi Oranları (KDV %10, %20) referans kayıtlarıdır.
+
+Hareket tabloları (fişler, siparişler) bu referans kayıtlarının ID'lerini (Foreign Key) içlerinde barındırır.
+
+Neden Önemlidir? (Veri Bütünlüğü)
+Referans kayıtları olmadan veri yığınları anlamsızlaşır. Eğer bir kullanıcı yanlışlıkla bir yevmiye fişini silmeye kalkarsa, sistem referans kaydına bakarak "Bu fiş otomatik e-Fatura entegrasyonu ile (Ref: FTR-2026-1029) oluşturulmuştur, manuel olarak silinemez!" uyarısını vermelidir.

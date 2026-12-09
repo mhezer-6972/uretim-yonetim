@@ -1,0 +1,205 @@
+cd /home/runner/workspace
+
+umask 077
+
+export EXPORT_DIR="exports/migration-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$EXPORT_DIR/db" "$EXPORT_DIR/env"
+chmod 700 "$EXPORT_DIR" "$EXPORT_DIR/db" "$EXPORT_DIR/env"
+
+# Yedekler ve anahtarlar Git'e/yayımlanan uygulamaya eklenmesin.
+for f in .gitignore .replitignore; do
+  touch "$f"
+  grep -qxF '/exports/' "$f" ||
+    printf '\n# Private migration exports\n/exports/\n' >> "$f"
+done
+
+printf 'Dışa aktarma klasörü: %s\n' "$EXPORT_DIR"
+
+pg_dump --version
+pg_restore --version
+
+(
+  set -euo pipefail
+
+  : "${EXPORT_DIR:?Önce hazırlık komutlarını çalıştırın}"
+  : "${TEST_DATABASE_URL:?TEST_DATABASE_URL tanımlı değil}"
+
+  pg_dump \
+    --no-password \
+    --format=custom \
+    --create \
+    --blobs \
+    --file="$EXPORT_DIR/db/test.dump.partial" \
+    "$TEST_DATABASE_URL"
+
+  pg_restore --list "$EXPORT_DIR/db/test.dump.partial" >/dev/null
+
+  mv "$EXPORT_DIR/db/test.dump.partial" "$EXPORT_DIR/db/test.dump"
+  chmod 600 "$EXPORT_DIR/db/test.dump"
+
+  echo "Test veritabanı dump'ı alındı ve arşiv listesi doğrulandı."
+)
+
+(
+  set -euo pipefail
+
+  : "${EXPORT_DIR:?Önce hazırlık komutlarını çalıştırın}"
+
+  read -r -s -p "Canlı PostgreSQL bağlantı URL'sini girin: " LIVE_DB_URL
+  printf '\n'
+  : "${LIVE_DB_URL:?Bağlantı URL'si boş}"
+
+  # Yalnızca sürümü gösterir; bağlantı bilgilerini göstermez.
+  psql --no-password "$LIVE_DB_URL" \
+    -X -v ON_ERROR_STOP=1 -At \
+    -c "SHOW server_version;"
+
+  pg_dump \
+    --no-password \
+    --format=custom \
+    --create \
+    --blobs \
+    --file="$EXPORT_DIR/db/live.dump.partial" \
+    "$LIVE_DB_URL"
+
+  pg_restore --list "$EXPORT_DIR/db/live.dump.partial" >/dev/null
+
+  mv "$EXPORT_DIR/db/live.dump.partial" "$EXPORT_DIR/db/live.dump"
+  chmod 600 "$EXPORT_DIR/db/live.dump"
+
+  unset LIVE_DB_URL
+  echo "Canlı veritabanı dump'ı alındı ve arşiv listesi doğrulandı."
+)
+
+pg_restore \
+  --no-owner \
+  --no-privileges \
+  --file="$EXPORT_DIR/db/test.sql" \
+  "$EXPORT_DIR/db/test.dump"
+
+# live.dump alındıktan sonra:
+pg_restore \
+  --no-owner \
+  --no-privileges \
+  --file="$EXPORT_DIR/db/live.sql" \
+  "$EXPORT_DIR/db/live.dump"
+
+python3 <<'PY'
+import os
+from pathlib import Path
+
+keys = """
+DATABASE_URL
+TEST_DATABASE_URL
+FVYS_DATABASE_URL
+CLERK_PUBLISHABLE_KEY
+CLERK_SECRET_KEY
+VITE_CLERK_PUBLISHABLE_KEY
+VITE_CLERK_PROXY_URL
+GOOGLE_OAUTH_CLIENT_ID
+GOOGLE_OAUTH_CLIENT_SECRET
+GOOGLE_OAUTH_REDIRECT_URI
+SESSION_SECRET
+PRIVATE_OBJECT_DIR
+PUBLIC_OBJECT_SEARCH_PATHS
+DEFAULT_OBJECT_STORAGE_BUCKET_ID
+NODE_ENV
+PORT
+BASE_PATH
+LOG_LEVEL
+""".split()
+
+values = {key: os.environ[key] for key in keys if key in os.environ}
+missing = [key for key in keys if key not in values]
+
+# Değerleri değiştirerek hatalı bir .env üretmek yerine açıkça dur.
+unsupported = [
+    key for key, value in values.items()
+    if "'" in value or "\n" in value or "\r" in value or "\x00" in value
+]
+if unsupported:
+    raise SystemExit(
+        "Özel karakter nedeniyle otomatik aktarılmayan anahtarlar: "
+        + ", ".join(unsupported)
+        + ". Bunları güvenli bir dosya editörüyle ayrıca yedekleyin."
+    )
+
+target = Path(os.environ["EXPORT_DIR"]) / "env" / ".env.workspace"
+content = "".join(f"{key}='{value}'\n" for key, value in values.items())
+
+with target.open("x", encoding="utf-8") as file:
+    file.write(content)
+target.chmod(0o600)
+
+print(f"{len(values)} anahtar yedeklendi: {target}")
+print("Bu Shell'de bulunmayan anahtar adları:", ", ".join(missing) or "Yok")
+PY
+
+sed -n 's/^\([A-Z][A-Z0-9_]*\)=.*/\1/p' \
+  "$EXPORT_DIR/env/.env.workspace"
+
+touch "$EXPORT_DIR/env/.env.production"
+chmod 600 "$EXPORT_DIR/env/.env.production"
+
+python3 <<'PY'
+import os
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+
+root = Path.cwd()
+export_dir = Path(os.environ["EXPORT_DIR"]).resolve()
+
+for required in ("test.dump", "live.dump"):
+    file = export_dir / "db" / required
+    if not file.is_file() or file.stat().st_size == 0:
+        raise SystemExit(
+            f"Eksik yedek: {required}. Tam arşiv oluşturulmadı."
+        )
+
+excluded_dirs = {
+    ".git", "node_modules", ".cache", ".local", ".agents",
+    ".config", ".upm", ".pythonlibs", ".venv", "__pycache__",
+    ".turbo", ".next", ".expo", ".expo-shared",
+    "dist", "build", "coverage", "out-tsc",
+    "exports", "backups",
+}
+excluded_suffixes = (".pyc", ".pyo", ".tsbuildinfo", ".log")
+
+archive = export_dir / "uretim-yonetimi-full.zip"
+if archive.exists():
+    raise SystemExit("Arşiv zaten var; üzerine yazılmadı.")
+
+with ZipFile(archive, "x", compression=ZIP_DEFLATED, compresslevel=6) as zip_file:
+    for current, dirs, files in os.walk(root, followlinks=False):
+        current = Path(current)
+        dirs[:] = [
+            name for name in dirs
+            if name not in excluded_dirs
+            and not (current / name).is_symlink()
+        ]
+
+        for name in files:
+            file = current / name
+            if file.is_symlink():
+                continue
+            if name.startswith(".env") or name.endswith(excluded_suffixes):
+                continue
+            relative = file.relative_to(root)
+            zip_file.write(file, str(Path("project") / relative))
+
+    for folder, archive_folder in (("db", "database"), ("env", "configuration")):
+        for file in (export_dir / folder).rglob("*"):
+            if file.is_file() and not file.name.endswith(".partial"):
+                relative = file.relative_to(export_dir / folder)
+                zip_file.write(file, str(Path(archive_folder) / relative))
+
+archive.chmod(0o600)
+
+with ZipFile(archive) as zip_file:
+    bad_file = zip_file.testzip()
+    if bad_file:
+        raise SystemExit(f"Arşiv doğrulama hatası: {bad_file}")
+
+print("Arşiv oluşturuldu ve ZIP bütünlüğü doğrulandı:", archive)
+PY
+

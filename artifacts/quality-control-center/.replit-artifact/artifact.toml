@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/quality-control-center/"
+title = "Kalite Kontrol Paneli"
+description = "Üretim yönetimi uygulamasındaki kalite kontrol planlarını, muayeneleri, uygunsuzlukları, karantina durumlarını ve kalite analizlerini ayrı ve yetki denetimli yönetim panelinde gösterir."
+version = "1.0.0"
+id = "artifacts/quality-control-center"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/quality-control-center/" ]
+localPort = 20823
+
+[services.development]
+run = "pnpm --filter @workspace/quality-control-center run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/quality-control-center", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/quality-control-center/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20823"
+BASE_PATH = "/quality-control-center/"

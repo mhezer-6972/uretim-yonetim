@@ -1,0 +1,43 @@
+Bu entegrasyonu sağlamak için yapmanız gereken mimari değişiklikleri ve hazırlamanız gereken bölümleri 4 temel başlıkta özetleyebilirim:
+
+1. Entegrasyon Yöntemi Seçimi (Özel Entegratör API)
+GİB (Gelir İdaresi Başkanlığı) sistemlerine doğrudan entegre olmak (sunucu maliyetleri ve güvenlik prosedürleri nedeniyle) çok zordur. Bu nedenle piyasadaki Özel Entegratör firmalarından (Uyumsoft, QNB eFinans, İzibiz, Logo İşbaşı, Sovos vb.) bir API hizmeti almalısınız.
+
+Python/Flask arka planınız için bu firmalar size bir REST veya SOAP API sunar. Siz faturanın bilgilerini (müşteri, ürünler, fiyatlar) JSON formatında bu API'ye gönderirsiniz; entegratör firma bunu GİB'in istediği formata (UBL-TR XML) çevirip Mali Mühür ile imzalar ve GİB'e iletir.
+
+2. Veritabanı Düzenlemeleri (Yeni Sütunlar ve Tablolar)
+Fatura ve İrsaliye tablolarınıza (veya yeni oluşturacağınız e_belgeler tablosuna) GİB standartlarını takip edebilmek için şu zorunlu alanları (sütunları) eklemelisiniz:
+
+ettn (UUID): Her e-belgenin 36 karakterlik evrensel tekil tanımlama numarası (Örn: 123e4567-e89b-12d3-a456-426614174000).
+
+belge_no: Daha önce konuştuğumuz 16 haneli resmi belge numarası (Örn: FVS2026000000001). Entegratör API'sinden döner.
+
+belge_turu: E-FATURA (Vergi mükellefine), E-ARSIV (Son tüketiciye), E-IRSALIYE (Sevkiyat için).
+
+senaryo: E-Fatura kesiyorsanız TEMELFATURA (direkt kabul edilir) veya TICARIFATURA (karşı tarafın reddetme hakkı vardır).
+
+gib_durum_kodu: Belgenin durumunu takip etmek için (Örn: 1300 Başarıyla GİB'e iletildi, 1200 Kuyrukta, 1163 Hatalı).
+
+pdf_url veya xml_veri: Kesilen belgenin görselini veya yasal XML dosyasını sistemde tutmak/çağırmak için.
+
+3. Kullanıcı Arayüzünde (UI) Hazırlamanız Gereken Bölüm
+Sol menünüzdeki TİCARİ kategorisinin altına "E-Dönüşüm" adında yeni bir modül açmalısınız. Bu modül içinde şu alt sekmeler olmalıdır:
+
+Taslaklar (Giden Kutusu Bekleyenleri): Kullanıcı sistemde bir fatura/irsaliye kaydettiğinde önce buraya düşer. Resmiyet kazanmamıştır. Kullanıcı belgeleri seçip "GİB'e Gönder" butonuna basarak API'yi tetikler.
+
+Giden Kutusu: GİB'e başarılı bir şekilde iletilmiş, 16 haneli numarası ve ETTN'si oluşmuş belgeler burada listelenir. Satırın yanında "PDF Görüntüle" ve "Durum Sorgula" butonları olmalıdır.
+
+Gelen Kutusu (Sadece e-Fatura/e-İrsaliye için): Tedarikçilerinizin size kestiği faturalar ve gönderdiği irsaliyeler de Entegratör API'niz üzerinden projenize akar. Burada gelen faturalara (eğer Ticari Fatura ise) "Kabul Et" veya "Reddet" butonlarıyla yanıt verilmelidir.
+
+4. Geliştirme Sürecindeki Teknik Akış (Python / Flask)
+Bir faturayı resmileştirme akışınız kabaca şöyle olmalıdır:
+
+Hazırlık: Kullanıcı sisteminizde sevkiyatı tamamlar ve "Faturalandır" butonuna tıklar.
+
+API İsteği: Flask arka yüzünüz faturadaki kalemleri, tutarları, vergileri (KDV, Tevkifat vb.) ve müşteri VKN/TCKN bilgisini toplayıp Özel Entegratör'ün API'sine bir POST isteği atar.
+
+Bekleme & Sorgulama: Fatura anında GİB'e gitmez. Sisteminiz belirli aralıklarla (Örn: daha önce yazdığınız /gorev?is=gib_sorgula cron job mantığı ile) API'ye bağlanıp faturanın akıbetini (GİB durum kodunu) sorgular.
+
+Sonuç: Durum kodu 1300 (Başarılı) dönerse, faturanın PDF'i ekrana yansıtılır ve stoklar/cariler kesin olarak güncellenir. Hata dönerse, belge "Taslaklar" sekmesine geri alınır ve kullanıcıya hata mesajı (Örn: "Müşteri VKN hatalı") gösterilir.
+
+İlk adım olarak: Türkiye'de API dökümantasyonu iyi olan (örneğin Swagger destekli) bir e-Dönüşüm entegratörü seçip test (sandbox) hesabı açmalarını talep ederek işe başlayabilirsiniz.

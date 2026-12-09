@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --button-outline: rgba(20, 49, 78, .12);
+  --badge-outline: rgba(20, 49, 78, .08);
+  --elevate-1: rgba(23, 56, 88, .04);
+  --elevate-2: rgba(23, 56, 88, .08);
+  --background: 210 35% 95%;
+  --foreground: 215 37% 19%;
+  --border: 211 25% 87%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 37% 19%;
+  --card-border: 211 24% 87%;
+  --sidebar: 215 39% 14%;
+  --sidebar-foreground: 211 34% 88%;
+  --sidebar-border: 215 31% 24%;
+  --sidebar-primary: 198 69% 48%;
+  --sidebar-primary-foreground: 215 39% 12%;
+  --sidebar-accent: 215 33% 21%;
+  --sidebar-accent-foreground: 211 38% 95%;
+  --sidebar-ring: 198 69% 48%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 37% 19%;
+  --popover-border: 211 24% 87%;
+  --primary: 198 69% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 211 30% 91%;
+  --secondary-foreground: 215 35% 22%;
+  --muted: 210 29% 92%;
+  --muted-foreground: 214 16% 48%;
+  --accent: 181 47% 90%;
+  --accent-foreground: 193 60% 25%;
+  --destructive: 3 65% 47%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 211 24% 83%;
+  --ring: 198 69% 48%;
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-serif: 'Space Grotesk', sans-serif;
+  --app-font-mono: 'Space Mono', monospace;
+  --radius: .45rem;
+}
+
+.dark {
+  --background: 218 34% 12%;
+  --foreground: 212 35% 93%;
+  --border: 218 27% 27%;
+  --card: 218 35% 16%;
+  --card-foreground: 212 35% 93%;
+  --card-border: 218 27% 27%;
+  --sidebar: 220 42% 10%;
+  --sidebar-foreground: 213 35% 88%;
+  --sidebar-border: 218 33% 22%;
+  --sidebar-primary: 201 91% 58%;
+  --sidebar-primary-foreground: 220 43% 13%;
+  --sidebar-accent: 218 35% 20%;
+  --sidebar-accent-foreground: 211 38% 95%;
+  --sidebar-ring: 201 91% 58%;
+  --popover: 218 35% 16%;
+  --popover-foreground: 212 35% 93%;
+  --popover-border: 218 27% 27%;
+  --primary: 201 91% 58%;
+  --primary-foreground: 220 43% 13%;
+  --secondary: 218 30% 24%;
+  --secondary-foreground: 212 35% 93%;
+  --muted: 218 27% 22%;
+  --muted-foreground: 214 18% 65%;
+  --accent: 198 45% 24%;
+  --accent-foreground: 190 83% 92%;
+  --destructive: 3 73% 56%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 218 27% 33%;
+  --ring: 201 91% 58%;
+}
+
+.control-label {
+  display: block;
+  margin-bottom: .375rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.legacy-panel {
+  border: 1px solid hsl(var(--border));
+  border-radius: .5rem;
+  background: hsl(var(--card));
+  box-shadow: 0 2px 8px hsl(215 39% 20% / .05);
+}

@@ -1,0 +1,243 @@
+<migration_failure>
+   Failed to run database migration statement
+ALTER TABLE "work_order_cartons" ADD CONSTRAINT "work_order_cartons_work_order_owner_fk" FOREIGN KEY ("owner_id","work_order_id") REFERENCES "public"."work_orders"("owner_id","id") ON DELETE cascade ON UPDATE no action;
+there is no unique constraint matching given keys for referenced table "work_orders"
+   </migration_failure>
+
+   <generated_migration_diff>
+   CREATE TYPE "public"."work_order_operation_status" AS ENUM('pending', 'in_progress', 'completed', 'skipped');
+
+CREATE TABLE "work_order_cartons" (
+"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+"owner_id" text NOT NULL,
+"work_order_id" uuid NOT NULL,
+"carton_number" integer NOT NULL,
+"quantity" integer NOT NULL,
+"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+"voided_at" timestamp with time zone,
+CONSTRAINT "work_order_cartons_number_positive_check" CHECK (carton_number > 0),
+CONSTRAINT "work_order_cartons_quantity_positive_check" CHECK (quantity > 0)
+);
+
+
+CREATE TABLE "recipe_components" (
+"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+"owner_id" text NOT NULL,
+"recipe_id" uuid NOT NULL,
+"kind" text NOT NULL,
+"material_name" text,
+"child_recipe_id" uuid,
+"stock_card_id" uuid,
+"quantity_per_batch" numeric(14, 4) NOT NULL,
+"unit" text NOT NULL,
+"waste_percent" numeric(7, 4) DEFAULT '0' NOT NULL,
+"unit_cost" numeric(14, 4) DEFAULT '0' NOT NULL,
+"position" integer DEFAULT 0 NOT NULL,
+CONSTRAINT "recipe_components_position_nonnegative_check" CHECK ("position" >= 0),
+CONSTRAINT "recipe_components_quantity_positive_check" CHECK (quantity_per_batch > (0)::numeric),
+CONSTRAINT "recipe_components_reference_check" CHECK (((kind = 'material'::text) AND ((stock_card_id IS NOT NULL) OR ((material_name IS NOT NULL) AND (length(TRIM(BOTH FROM material_name)) > 0))) AND (child_recipe_id IS NULL)) OR ((kind = 'subassembly'::text) AND (material_name IS NULL) AND (child_recipe_id IS NOT NULL) AND (stock_card_id IS NULL))),
+CONSTRAINT "recipe_components_unit_cost_nonnegative_check" CHECK (unit_cost >= (0)::numeric),
+CONSTRAINT "recipe_components_unit_nonblank_check" CHECK (length(TRIM(BOTH FROM unit)) > 0),
+CONSTRAINT "recipe_components_waste_percent_range_check" CHECK ((waste_percent >= (0)::numeric) AND (waste_percent <= (100)::numeric))
+);
+
+
+CREATE TABLE "recipe_operations" (
+"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+"owner_id" text NOT NULL,
+"recipe_id" uuid NOT NULL,
+"sequence" integer NOT NULL,
+"name" text NOT NULL,
+"station" text,
+"notes" text,
+"setup_minutes" numeric(12, 3) DEFAULT '0' NOT NULL,
+"run_minutes" numeric(12, 3) DEFAULT '0' NOT NULL,
+CONSTRAINT "recipe_operations_name_nonblank_check" CHECK (length(TRIM(BOTH FROM name)) > 0),
+CONSTRAINT "recipe_operations_run_minutes_nonnegative_check" CHECK (run_minutes >= (0)::numeric),
+CONSTRAINT "recipe_operations_sequence_nonnegative_check" CHECK (sequence >= 0),
+CONSTRAINT "recipe_operations_setup_minutes_nonnegative_check" CHECK (setup_minutes >= (0)::numeric)
+);
+
+
+CREATE TABLE "stock_groups" (
+"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+"owner_id" text NOT NULL,
+"level" integer NOT NULL,
+"code" text NOT NULL,
+"name" text NOT NULL,
+"description" text,
+"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+CONSTRAINT "stock_groups_code_nonblank_check" CHECK (length(TRIM(BOTH FROM code)) > 0),
+CONSTRAINT "stock_groups_level_range_check" CHECK ((level >= 1) AND (level <= 5)),
+CONSTRAINT "stock_groups_name_nonblank_check" CHECK (length(TRIM(BOTH FROM name)) > 0)
+);
+
+
+CREATE TABLE "work_order_status_events" (
+"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+"owner_id" text NOT NULL,
+"work_order_id" uuid NOT NULL,
+"from_status" "work_order_status",
+"to_status" "work_order_status" NOT NULL,
+"note" text,
+"occurred_at" timestamp with time zone DEFAULT now() NOT NULL,
+CONSTRAINT "work_order_status_events_note_nonblank_check" CHECK ((note IS NULL) OR (length(TRIM(BOTH FROM note)) > 0))
+);
+
+
+CREATE TABLE "work_order_operations" (
+"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+"owner_id" text NOT NULL,
+"work_order_id" uuid NOT NULL,
+"sequence" integer NOT NULL,
+"name" text NOT NULL,
+"station" text,
+"notes" text,
+"status" "work_order_operation_status" DEFAULT 'pending' NOT NULL,
+"planned_minutes" numeric(12, 3) DEFAULT '0' NOT NULL,
+"started_at" timestamp with time zone,
+"finished_at" timestamp with time zone,
+CONSTRAINT "work_order_operations_name_nonblank_check" CHECK (length(TRIM(BOTH FROM name)) > 0),
+CONSTRAINT "work_order_operations_planned_minutes_nonnegative_check" CHECK (planned_minutes >= (0)::numeric),
+CONSTRAINT "work_order_operations_sequence_nonnegative_check" CHECK (sequence >= 0),
+CONSTRAINT "work_order_operations_station_nonblank_check" CHECK ((station IS NULL) OR (length(TRIM(BOTH FROM station)) > 0)),
+CONSTRAINT "work_order_operations_timing_check" CHECK (((status = 'pending'::work_order_operation_status) AND (started_at IS NULL) AND (finished_at IS NULL)) OR ((status = 'in_progress'::work_order_operation_status) AND (started_at IS NOT NULL) AND (finished_at IS NULL)) OR ((status = 'completed'::work_order_operation_status) AND (started_at IS NOT NULL) AND (finished_at IS NOT NULL)) OR ((status = 'skipped'::work_order_operation_status) AND (finished_at IS NOT NULL)))
+);
+
+
+CREATE TABLE "recipes" (
+"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+"owner_id" text NOT NULL,
+"code" text NOT NULL,
+"name" text NOT NULL,
+"product_name" text NOT NULL,
+"stock_card_id" uuid,
+"base_quantity" numeric(14, 4) NOT NULL,
+"unit" text NOT NULL,
+"waste_percent" numeric(7, 4) DEFAULT '0' NOT NULL,
+"operation_cost" numeric(14, 4) DEFAULT '0' NOT NULL,
+"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+CONSTRAINT "recipes_base_quantity_positive_check" CHECK (base_quantity > (0)::numeric),
+CONSTRAINT "recipes_code_nonblank_check" CHECK (length(TRIM(BOTH FROM code)) > 0),
+CONSTRAINT "recipes_name_nonblank_check" CHECK (length(TRIM(BOTH FROM name)) > 0),
+CONSTRAINT "recipes_operation_cost_nonnegative_check" CHECK (operation_cost >= (0)::numeric),
+CONSTRAINT "recipes_product_name_nonblank_check" CHECK (length(TRIM(BOTH FROM product_name)) > 0),
+CONSTRAINT "recipes_unit_nonblank_check" CHECK (length(TRIM(BOTH FROM unit)) > 0),
+CONSTRAINT "recipes_waste_percent_range_check" CHECK ((waste_percent >= (0)::numeric) AND (waste_percent <= (100)::numeric))
+);
+
+
+CREATE TABLE "stock_cards" (
+"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+"owner_id" text NOT NULL,
+"code" text NOT NULL,
+"name" text NOT NULL,
+"barcode" text,
+"main_unit" text NOT NULL,
+"oem_reference" text,
+"group1_id" uuid,
+"group2_id" uuid,
+"group3_id" uuid,
+"group4_id" uuid,
+"group5_id" uuid,
+"compatible_brand_model" text,
+"minimum_quantity" numeric(14, 4) DEFAULT '0' NOT NULL,
+"purchase_price" numeric(14, 4) DEFAULT '0' NOT NULL,
+"purchase_price_date" date,
+"sales_price" numeric(14, 4) DEFAULT '0' NOT NULL,
+"sales_price_date" date,
+"vat_rate" numeric(5, 2) DEFAULT '0' NOT NULL,
+"carton_quantity" integer NOT NULL,
+"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+CONSTRAINT "stock_cards_carton_quantity_positive_check" CHECK (carton_quantity > 0),
+CONSTRAINT "stock_cards_code_nonblank_check" CHECK (length(TRIM(BOTH FROM code)) > 0),
+CONSTRAINT "stock_cards_main_unit_nonblank_check" CHECK (length(TRIM(BOTH FROM main_unit)) > 0),
+CONSTRAINT "stock_cards_minimum_quantity_nonnegative_check" CHECK (minimum_quantity >= (0)::numeric),
+CONSTRAINT "stock_cards_name_nonblank_check" CHECK (length(TRIM(BOTH FROM name)) > 0),
+CONSTRAINT "stock_cards_purchase_price_nonnegative_check" CHECK (purchase_price >= (0)::numeric),
+CONSTRAINT "stock_cards_sales_price_nonnegative_check" CHECK (sales_price >= (0)::numeric),
+CONSTRAINT "stock_cards_vat_rate_range_check" CHECK ((vat_rate >= (0)::numeric) AND (vat_rate <= (100)::numeric))
+);
+
+
+CREATE TABLE "warehouses" (
+"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+"owner_id" text NOT NULL,
+"code" text NOT NULL,
+"name" text NOT NULL,
+"address" text,
+"type" text NOT NULL,
+"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+CONSTRAINT "warehouses_code_nonblank_check" CHECK (length(TRIM(BOTH FROM code)) > 0),
+CONSTRAINT "warehouses_name_nonblank_check" CHECK (length(TRIM(BOTH FROM name)) > 0)
+);
+
+
+ALTER TABLE "work_orders" ADD COLUMN "recipe_id" uuid;
+
+ALTER TABLE "work_orders" ADD COLUMN "stock_card_id" uuid;
+
+ALTER TABLE "work_order_cartons" ADD CONSTRAINT "work_order_cartons_work_order_owner_fk" FOREIGN KEY ("owner_id","work_order_id") REFERENCES "public"."work_orders"("owner_id","id") ON DELETE cascade ON UPDATE no action;
+
+ALTER TABLE "recipe_components" ADD CONSTRAINT "recipe_components_child_owner_fk" FOREIGN KEY ("owner_id","child_recipe_id") REFERENCES "public"."recipes"("owner_id","id") ON DELETE restrict ON UPDATE no action;
+
+ALTER TABLE "recipe_components" ADD CONSTRAINT "recipe_components_recipe_owner_fk" FOREIGN KEY ("owner_id","recipe_id") REFERENCES "public"."recipes"("owner_id","id") ON DELETE cascade ON UPDATE no action;
+
+ALTER TABLE "recipe_components" ADD CONSTRAINT "recipe_components_stock_card_owner_fk" FOREIGN KEY ("owner_id","stock_card_id") REFERENCES "public"."stock_cards"("owner_id","id") ON DELETE restrict ON UPDATE no action;
+
+ALTER TABLE "recipe_operations" ADD CONSTRAINT "recipe_operations_recipe_owner_fk" FOREIGN KEY ("owner_id","recipe_id") REFERENCES "public"."recipes"("owner_id","id") ON DELETE cascade ON UPDATE no action;
+
+ALTER TABLE "work_order_status_events" ADD CONSTRAINT "work_order_status_events_work_order_owner_fk" FOREIGN KEY ("owner_id","work_order_id") REFERENCES "public"."work_orders"("owner_id","id") ON DELETE cascade ON UPDATE no action;
+
+ALTER TABLE "work_order_operations" ADD CONSTRAINT "work_order_operations_work_order_owner_fk" FOREIGN KEY ("owner_id","work_order_id") REFERENCES "public"."work_orders"("owner_id","id") ON DELETE cascade ON UPDATE no action;
+
+ALTER TABLE "recipes" ADD CONSTRAINT "recipes_stock_card_owner_fk" FOREIGN KEY ("owner_id","stock_card_id") REFERENCES "public"."stock_cards"("owner_id","id") ON DELETE restrict ON UPDATE no action;
+
+ALTER TABLE "stock_cards" ADD CONSTRAINT "stock_cards_group1_owner_fk" FOREIGN KEY ("owner_id","group1_id") REFERENCES "public"."stock_groups"("owner_id","id") ON DELETE restrict ON UPDATE no action;
+
+ALTER TABLE "stock_cards" ADD CONSTRAINT "stock_cards_group2_owner_fk" FOREIGN KEY ("owner_id","group2_id") REFERENCES "public"."stock_groups"("owner_id","id") ON DELETE restrict ON UPDATE no action;
+
+ALTER TABLE "stock_cards" ADD CONSTRAINT "stock_cards_group3_owner_fk" FOREIGN KEY ("owner_id","group3_id") REFERENCES "public"."stock_groups"("owner_id","id") ON DELETE restrict ON UPDATE no action;
+
+ALTER TABLE "stock_cards" ADD CONSTRAINT "stock_cards_group4_owner_fk" FOREIGN KEY ("owner_id","group4_id") REFERENCES "public"."stock_groups"("owner_id","id") ON DELETE restrict ON UPDATE no action;
+
+ALTER TABLE "stock_cards" ADD CONSTRAINT "stock_cards_group5_owner_fk" FOREIGN KEY ("owner_id","group5_id") REFERENCES "public"."stock_groups"("owner_id","id") ON DELETE restrict ON UPDATE no action;
+
+CREATE UNIQUE INDEX "work_order_cartons_owner_id_idx" ON "work_order_cartons" USING btree ("owner_id","id");
+
+CREATE UNIQUE INDEX "work_order_cartons_owner_order_number_idx" ON "work_order_cartons" USING btree ("owner_id","work_order_id","carton_number");
+
+CREATE UNIQUE INDEX "recipe_components_recipe_position_idx" ON "recipe_components" USING btree ("recipe_id","position");
+
+CREATE UNIQUE INDEX "recipe_operations_recipe_sequence_idx" ON "recipe_operations" USING btree ("recipe_id","sequence");
+
+CREATE UNIQUE INDEX "stock_groups_owner_level_code_idx" ON "stock_groups" USING btree ("owner_id","level","code");
+
+CREATE UNIQUE INDEX "work_order_status_events_owner_id_idx" ON "work_order_status_events" USING btree ("owner_id","id");
+
+CREATE INDEX "work_order_status_events_owner_order_time_idx" ON "work_order_status_events" USING btree ("owner_id","work_order_id","occurred_at");
+
+CREATE UNIQUE INDEX "work_order_operations_owner_id_idx" ON "work_order_operations" USING btree ("owner_id","id");
+
+CREATE UNIQUE INDEX "work_order_operations_owner_order_sequence_idx" ON "work_order_operations" USING btree ("owner_id","work_order_id","sequence");
+
+CREATE UNIQUE INDEX "recipes_owner_code_idx" ON "recipes" USING btree ("owner_id","code");
+
+CREATE UNIQUE INDEX "stock_cards_owner_code_idx" ON "stock_cards" USING btree ("owner_id","code");
+
+CREATE UNIQUE INDEX "warehouses_owner_code_idx" ON "warehouses" USING btree ("owner_id","code");
+
+CREATE UNIQUE INDEX "warehouses_owner_id_idx" ON "warehouses" USING btree ("owner_id","id");
+
+ALTER TABLE "work_orders" ADD CONSTRAINT "work_orders_recipe_owner_fk" FOREIGN KEY ("owner_id","recipe_id") REFERENCES "public"."recipes"("owner_id","id") ON DELETE restrict ON UPDATE no action;
+
+ALTER TABLE "work_orders" ADD CONSTRAINT "work_orders_stock_card_owner_fk" FOREIGN KEY ("owner_id","stock_card_id") REFERENCES "public"."stock_cards"("owner_id","id") ON DELETE restrict ON UPDATE no action;
+   </generated_migration_diff>
+
+   <migration_warnings>
+   No additional migration warnings were generated.
+   </migration_warnings>

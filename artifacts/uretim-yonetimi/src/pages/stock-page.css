@@ -1,0 +1,75 @@
+.stock-workspace { color: hsl(var(--foreground)); }
+.stock-banner { background: #172a3e; background-image: radial-gradient(circle at 88% 12%, rgba(48,151,182,.22), transparent 33%); }
+.stock-panel { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 10px; box-shadow: 0 2px 9px rgba(19,40,61,.035); }
+.stock-field { display: block; min-width: 0; }
+.stock-field > span { display: block; margin-bottom: 6px; color: #607387; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.stock-field input, .stock-field select, .stock-field textarea, .stock-search {
+  display: block; width: 100%; min-height: 39px; border: 1px solid #d7e1e9; border-radius: 6px;
+  background: #fbfdfe; padding: 8px 11px; color: #20384e; font-size: 13px; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.stock-field textarea { min-height: 76px; resize: vertical; }
+.stock-field input:focus, .stock-field select:focus, .stock-field textarea:focus, .stock-search:focus {
+  border-color: #308eb6; box-shadow: 0 0 0 3px rgba(48,142,182,.12);
+}
+.stock-field input::placeholder, .stock-search::placeholder { color: #9aaaB8; }
+.stock-search.pl-9 { padding-left: 2.25rem; }
+.stock-primary { background: #177aa7; color: #f8fcfd; }
+.stock-primary:hover:not(:disabled) { background: #11688f; }
+.stock-primary:disabled, .stock-secondary:disabled { opacity: .55; cursor: not-allowed; }
+.stock-secondary { color: #344b60; background: #fff; border: 1px solid #d6e0e8; }
+.stock-secondary:hover:not(:disabled) { background: #f2f7fa; }
+.stock-danger { color: #b8403c; }
+.stock-danger:hover { background: #fff1ef; }
+.stock-modal-shade { background: rgba(12,30,46,.55); backdrop-filter: blur(3px); }
+.stock-dialog { animation: stock-enter .18s ease-out both; }
+@keyframes stock-enter { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* Inventory operations keep the same cool, precise language as the stock master data
+   screens, but use a slightly denser rhythm for day-to-day warehouse work. */
+.stock-inventory { background: linear-gradient(180deg, #fbfdfe 0%, #f7fafb 100%); }
+.stock-inventory-toolbar { background: rgba(255,255,255,.82); }
+.stock-kpi { border: 1px solid #dce7ed; background: #fff; box-shadow: 0 2px 8px rgba(19,40,61,.035); }
+.stock-kpi-label { color: #718596; font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.stock-kpi-value { color: #18354b; font-variant-numeric: tabular-nums; }
+.stock-section-heading { color: #18354b; }
+.stock-section-note { color: #718596; }
+.stock-table thead { background: #edf4f7; }
+.stock-table tbody tr { transition: background-color .15s ease; }
+.stock-table tbody tr:hover { background: #f6fafb; }
+.stock-movement-row { transition: background-color .15s ease; }
+.stock-movement-row:hover { background: #f7fbfc; }
+.stock-count-summary { list-style: none; }
+.stock-count-summary::-webkit-details-marker { display: none; }
+.stock-count-summary::after { content: '＋'; color: #6c8494; font-size: 16px; line-height: 1; }
+.stock-count[open] .stock-count-summary::after { content: '−'; }
+.stock-empty { background: rgba(248,251,252,.82); }
+.stock-modal-shade button:focus-visible,
+.stock-inventory button:focus-visible,
+.stock-inventory input:focus-visible,
+.stock-inventory select:focus-visible,
+.stock-inventory textarea:focus-visible,
+.stock-count-summary:focus-visible {
+  outline: 3px solid rgba(48,142,182,.28);
+  outline-offset: 2px;
+}
+.stock-panel[data-read-only="true"] table th:nth-child(9),
+.stock-panel[data-read-only="true"] table td:nth-child(9),
+.stock-panel[data-can-edit="false"] table th:nth-child(10),
+.stock-panel[data-can-edit="false"] table td:nth-child(10),
+.stock-panel[data-can-edit="false"] [data-testid="button-new-stock"],
+.stock-panel[data-can-edit="false"] [data-testid="button-empty-new-stock"],
+.stock-panel[data-can-edit="false"] [data-testid="button-new-warehouse"],
+.stock-panel[data-can-edit="false"] [data-testid="button-empty-new-warehouse"],
+.stock-panel[data-can-edit="false"] [data-testid^="button-edit-stock-"],
+.stock-panel[data-can-edit="false"] [data-testid^="button-delete-stock-"],
+.stock-panel[data-can-edit="false"] [data-testid^="button-edit-warehouse-"],
+.stock-panel[data-can-edit="false"] [data-testid^="button-delete-warehouse-"] {
+  display: none;
+}
+@media (max-width: 639px) {
+  .stock-inventory { margin-inline: -1rem; }
+  .stock-inventory-toolbar { padding-inline: 1rem; }
+  .stock-kpi { min-height: 76px; }
+  .stock-dialog { max-height: 96dvh; border-radius: 10px; }
+}

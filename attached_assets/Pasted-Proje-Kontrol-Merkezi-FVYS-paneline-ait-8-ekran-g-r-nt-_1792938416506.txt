@@ -1,0 +1,63 @@
+Proje Kontrol Merkezi (FVYS) paneline ait 8 ekran görüntüsünü (Genel Bakış, Şirketler, Stok ve Sayım, Ortamlar, Entegrasyonlar, Yedeklemeler, Kullanıcı Yönetimi ve Arayüz Ayarları) bütünsel olarak incelediğimizde, sisteminizin oldukça temiz, modern ve modüler bir mimariye sahip olduğu görülüyor.
+
+Uygulamanın hem teknik (devops/yönetim) hem de operasyonel (üretim/stok/kalite) olgunluğunu artıracak 6 ana başlıkta somut geliştirme önerileri:
+
+1. Stok, Sayım ve Depo Yönetimi Geliştirmeleri (Stok ve Sayım Sayfası)
+Görsel Depo & Raf Adresleme Modülü (128-Shelf Visualizer):
+
+TST-HAM-0001 gibi stok kodlarının depolardaki (D-01, D-02, D-03) yerleşimini sadece metinle değil, tıklanabilir bir interaktif 2D/3D raflama haritası üzerinden gösterin. Kullanıcı ilgili rafa tıkladığında içinde hangi partinin (Lot/Batch) olduğunu görebilmeli.
+
+FIFO / LIFO Katman Detayları ve Yaşlandırma Analizi:
+
+Stok kartı altında maliyeti gösterilen FIFO katmanlarına (₺5.110,00 maliyet değeri) bir "Maliyet Kırılımı / Stok Yaşlandırma" butonu ekleyin. Hangi ilk maddenin kaç gündür depoda beklediğini ve SKT (Son Kullanma Tarihi) riskini renk skalasıyla sunun.
+
+Stok Sayım Farkı Çözümleme İş Akışı (Reconciliation Workflow):
+
+Ekrandaki 1 Sayım Farkı kartına tıkladığında doğrudan bir "Sayım Onay / Düzeltme İş Emri" tetiklenebilsin. Farkın fire mi, hatalı kayıt mı yoksa kayıp mı olduğunu belirten dinamik onay süreçleri (Approval flow) ekleyin.
+
+2. Güvenlik, Kimlik Doğrulama ve Rol Yönetimi (FVYS Kullanıcıları & Proje Yöneticileri)
+İnce Taneli İzin Yönetimi (Granular Permission Matrix):
+
+Kullanıcılar listesinde yer alan Operasyon veya Görüntüleyici gibi statik rollerin yanına bir "Detaylı İzin Matrixi" koyun. Örneğin bir kullanıcı Operasyon rolünde olsa dahi "Stok Maliyetini Görebilsin / Göremesin" ya da "Sayım Onaylayabilsin / Onaylayamasın" şeklinde switch'ler sunun.
+
+Clerk Sync & Çoklu Oturum Güvenlik Paneli:
+
+Clerk hesap eşleşmelerinde (5 FVYS Erişimi var, 6 Clerk hesabı) senkronizasyon durumunu gösteren bir "Kullanıcı Oturum Haritası" ekleyin. Kullanıcının hangi cihazdan, hangi IP ile bağlı olduğunu ve tek tıkla oturumunu kapatma (Force Logout) seçeneğini ekleyin.
+
+3. Otomasyon, Yedekleme ve Disaster Recovery (Yedeklemeler & Ortamlar)
+Tek Tıkla Ortam Kopyalama / Senkronizasyon (Staging Sync):
+
+Ortamlar sayfasındaki Canlı (Production) ve Test ortamları arasında bir "Canlı Veriyi Teste Aktar (Data Anonymization Engine)" butonu geliştirin. Müşteri/şirket hassas verilerini (e-postalar, cari isimler) otomatik maskeleyerek Canlı DB'yi Test DB'ye klonlama imkanı sağlayın.
+
+Gelişmiş MS SQL / PostgreSQL Cross-Backup Yapısı:
+
+Yedeklemeler sayfasında PostgreSQL yedekleri indirilebilir durumda. Microsoft SQL Server için yer alan Yapılandırılmadı ibaresini tamamlayıp, yedeklerin otomatik olarak s3/cloud storage ortamlarına (AWS S3, Cloudflare R2 vb.) kriptolanmış (AES-256) şekilde yüklenmesini sağlayın.
+
+Yedek Geri Yükleme Simülasyonu (DR Restore Test):
+
+İndir butonunun yanına bir "Yedek Test Et (Dry Run Restore)" seçeneği ekleyerek yedek dosyasının bozuk olup olmadığını izolasyonlu bir docker/test konteynırında otomatik doğrulayın.
+
+4. Entegrasyonlar ve Bildirim Altyapısı (Entegrasyonlar Sayfası)
+Çoklu Sağlayıcı & Webhook Yönetimi:
+
+Yalnızca Gmail posta kutusu bağlamakla kalmayıp, SendGrid/Amazon SES entegrasyonları, WhatsApp Business API veya Telegram Bot bildirim kanalları ekleyin.
+
+Diğer sistemlerle haberleşmek için Webhook Dinleyicisi (Event Hooks) paneli kurun (örneğin: "Kalite kontrol reddedildiğinde veya Stok 10 adedin altına düştüğünde dış sisteme HTTP POST at").
+
+5. İzleme, Loglama ve Operasyonel Canlılık (Genel Bakış & Ortamlar)
+Canlı Sistem Sağlığı ve Performans Grafikleri (APM Widgets):
+
+Genel Bakış ekranında static göstergelerin yerine canlı CPU/RAM Kullanımı, Active DB Connections (PostgreSQL Havuz Durumu) ve Son 24 Saatlik API Hata Oranı (%4xx / %5xx) grafikleri ekleyin.
+
+Denetim İzi (Audit Log Timeline):
+
+Ana sayfaya veya şirket detayına canlı akan bir "Aksiyon Zaman Çizelgesi (Audit Trail)" koyun. Kim, hangi şirkette, saat kaçta, neyi değiştirdi (ör. "Zafer127, TST-HAM-0001 stok kartında fiyat güncelledi").
+
+6. Kullanıcı Deneyimi ve Arayüz Esnekliği (Arayüz Ayarları)
+Sürükle-Bırak (Drag & Drop) Menü Düzenleyici:
+
+Arayüz Ayarları modülündeki yukarı/aşağı ok butonları yerine kullanıcıların menü sırasını ve ikonlarını sürükle-bırak ile düzenleyebileceği bir UI bileşeni getirin.
+
+Kişiselleştirilmiş Dashboard Bileşenleri (Widget Customization):
+
+Sağ paneldeki "Hızlı Erişim / Sık Kullanılanlar" menüsünü kullanıcının kendi çalışma rutinine göre özelleştirmesine (pin/unpin yapabilmesine) imkan tanıyın.

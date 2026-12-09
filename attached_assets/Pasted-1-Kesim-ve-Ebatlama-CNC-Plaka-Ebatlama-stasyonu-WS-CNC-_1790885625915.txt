@@ -1,0 +1,52 @@
+1. Kesim ve Ebatlama (CNC / Plaka Ebatlama)
+İş İstasyonu: WS-CNC-01
+
+Kullanılan Malzeme: YRM-AHS-103 (Ham MDF / Ahşap Plaka)
+
+İşlem: Reçetede belirlenen ölçülere göre ahşap plaka ebatlanır, masa tablası ve çekmece/raf parçaları hassas olarak kesilir.
+
+2. Delik Delme ve Bağlantı Yeri Açma
+İş İstasyonu: WS-CNC-01 / Delik Makinesi
+
+İşlem: Masa ayaklarının, cıvata (MAL-CVA-302) ve minifix bağlantılarının takılacağı delikler CNC makinesinde delinir.
+
+3. Kenar Bantlama (PVC / Kaplama)
+İş İstasyonu: Kenar Bantlama İstasyonu
+
+İşlem: Kesilen ahşap parçaların açıkta kalan kenarlarına nem ve darbelere karşı dayanıklı PVC kenar bandı yapıştırılır.
+
+4. Metal Profil Kesim ve Kaynak (Masa Ayak Yapımı)
+İş İstasyonu: WS-KYN-01 (Kaynak & Metal Hattı)
+
+Kullanılan Malzeme: YRM-MET-102 (Metal Profil)
+
+İşlem: Metal profiller istenen boyutta kesilir, masa ayak iskeletini oluşturacak şekilde kaynak yapılır ve pürüzsüzleştirilir.
+
+5. Yüzey İşlem ve Boya / Elektrostatik Toz Boya
+İş İstasyonu: WS-BYA-01 (Boya Hattı)
+
+İşlem: Metal ayaklar korozyona karşı elektrostatik toz boya ile boyanıp fırınlanır. Ahşap parçalara gerekiyorsa koruyucu vernik/boya uygulanır.
+
+6. Ön Montaj ve Birleştirme
+İş İstasyonu: WS-MON-01 (Manuel Montaj Masası)
+
+Kullanılan Malzemeler: MAL-CVA-302 (M8x40 Cıvata), MAL-KMY-303 (Yapıştırıcı)
+
+İşlem: Ahşap masa tablası ile metal ayaklar ve bağlantı elemanları birleştirilir. Kalite ve gönye kontrolleri yapılır.
+
+7. Kalite Kontrol
+İş İstasyonu: WS-KKT-01 (Kalite Kontrol Test Alanı)
+
+İşlem: Ürünün ölçü uygunluğu, yüzey çizik durumu, denge/sallantı testi ve montaj sağlamlığı kontrol edilir. Onay alan ürün ambalaja yönlendirilir.
+
+8. Ambalaj ve Paketleme
+İş İstasyonu: WS-PAK-01 (Ambalaj Hattı)
+
+Kullanılan Malzeme: MAL-AMB-301 (Baloncuklu Ambalaj Naylonu), Köşe Koruyucu, Koli
+
+İşlem: Ürün darbelere karşı baloncuklu naylon ve köşe koruyucularla sarılır, demonte parçalar ve bağlantı cıvataları ambalaj içine eklenerek koli kapatılır.
+
+9. Depo Girişi (Stoklama)
+Giriş Deposu: DP-NOR (Normal Depo)
+
+İşlem: Paketlenen mamül üzerine MAM-MBL-001 barkodu basılır ve ambalajlı olarak depodaki ilgili adrese (ör. A-01-02-3) kaldırılır.

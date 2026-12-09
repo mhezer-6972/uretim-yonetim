@@ -1,0 +1,28 @@
+
+Zaman ve Planlama Parametreleri
+
+• Hazırlık ve Kurulum Süresi (Setup Time): Üretim hattının yeni bir işe veya ürüne geçmesi için gereken ayar süresidir. Sevk mekanizması, yüksek kurulum süresi gerektiren işleri arka arkaya dizerek zaman kaybını önlemeye çalışır.
+• İşlem / Çevrim Süresi (Cycle Time): Bir adet ürünün veya partinin istasyonda kalma süresidir.
+• Teslim Tarihi ve Öncelik Kuralları: İş emirlerinin hangisinin önce sevk edileceğini belirler (Örn: İlk Gelen İlk Çıkar - FIFO, En Erken Teslim Tarihli Olan - EDD).
+
+2. Miktar ve Parti Parametreleri
+
+• Parti Büyüklüğü (Lot Size): Üretime tek seferde sevk edilecek minimum, maksimum veya optimum ürün miktarıdır.
+• Transfer Miktarı: Bir iş istasyonunda üretimi biten parçaların, tüm partinin bitmesi beklenmeden bir sonraki istasyona kaçar kaçar sevk edileceğini (palet bazlı, kasa bazlı vb.) belirler.
+
+3. Kaynak ve Kapasite Parametreleri
+
+• İşyeri ve Rota Tanımları (Routing): İş emrinin hangi tezgahlardan, hangi sıra ile geçeceğini belirleyen yol haritasıdır.
+• Kapasite Kısıtları: Tezgahların ve iş gücünün anlık doluluk oranlarına göre sevk hızını ayarlayan parametrelerdir.
+
+4. Malzeme ve Stok Parametreleri
+
+• Kritik Malzeme Seviyesi (Malzeme Yeterlilik): Üretimin başlayabilmesi için gerekli hammadde veya yarı mamulün stokta bulunma şartıdır. 
+Stok eksikse sistem iş emrinin sevkiyatını otomatik olarak bloke edebilir.
+• Üretime Çıkış ve Sarf Yöntemi (Backflushing): Üretim sevk edildikten veya tamamlandıktan sonra hammaddelerin stoktan otomatik (ters kayıt) mi yoksa manuel fişle mi düşüleceğini belirler.
+
+5. Lojistik ve Dağıtım Sevk Parametreleri (Dış Sevkiyat)
+
+Üretimi biten ürünlerin müşteriye veya ana depoya sevk edilmesinde ise şu parametreler devreye girer:
+• Zamanında Sevkiyat Oranı (OTIF - On-Time In-Full): Siparişin tam miktarında ve söz verilen tarihte sevk edilme parametresidir.
+• Ambalaj ve Palet Standartları: Ürünün taşıma moduna (kara, deniz, hava) göre sevk edilme kurallarıdır.

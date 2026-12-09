@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Üretim Yönetimi"
+description = "Üretim yapan işletmeler için sipariş, planlama, iş emirleri, üretim, kalite, stok, sevkiyat ve fatura süreçlerini bir araya getiren yönetim uygulaması."
+version = "1.0.0"
+id = "artifacts/uretim-yonetimi"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23105
+
+[services.development]
+run = "pnpm --filter @workspace/uretim-yonetimi run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/uretim-yonetimi", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/uretim-yonetimi/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23105"
+BASE_PATH = "/"

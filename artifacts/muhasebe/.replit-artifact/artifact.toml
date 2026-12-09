@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/accounting/"
+title = "Muhasebe Paneli"
+description = "FVYS ile entegre çalışan ayrı muhasebe çalışma alanı; hesap planı, fişler, otomatik kayıt kuralları, sorumluluk merkezleri, banka-kasa kartları ve e-belge taslak kuyruğu."
+version = "1.0.0"
+id = "artifacts/muhasebe"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/accounting/" ]
+localPort = 20505
+
+[services.development]
+run = "pnpm --filter @workspace/muhasebe run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/muhasebe", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/muhasebe/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20505"
+BASE_PATH = "/accounting/"

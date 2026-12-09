@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/barkod-yonetimi/"
+title = "Barkod Yönetimi"
+description = "FVYS şirket, şube ve stok kayıtlarıyla çalışan bağımsız barkod yönetimi uygulaması. Stok barkodlarını bulma, etiketleri toplu yazdırma ve okutulan hareketleri mevcut depo kayıtlarına bağlama işlevleri sunar."
+version = "1.0.0"
+id = "artifacts/barkod-yonetimi"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/barkod-yonetimi/" ]
+localPort = 21734
+
+[services.development]
+run = "pnpm --filter @workspace/barkod-yonetimi run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/barkod-yonetimi", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/barkod-yonetimi/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21734"
+BASE_PATH = "/barkod-yonetimi/"

@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --background: 38 32% 96%;
+  --foreground: 215 31% 19%;
+  --border: 35 18% 86%;
+  --card: 40 33% 99%;
+  --card-foreground: 215 31% 19%;
+  --primary: 215 31% 19%;
+  --primary-foreground: 38 32% 96%;
+  --muted: 36 22% 92%;
+  --muted-foreground: 213 13% 48%;
+  --accent: 35 79% 62%;
+  --accent-foreground: 214 34% 17%;
+  --destructive: 4 63% 49%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 35 18% 86%;
+  --ring: 35 79% 62%;
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-serif: 'Manrope', sans-serif;
+  --app-font-mono: 'DM Mono', monospace;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 215 31% 12%;
+  --foreground: 38 32% 94%;
+  --border: 215 19% 28%;
+  --card: 215 27% 16%;
+  --card-foreground: 38 32% 94%;
+  --primary: 35 79% 62%;
+  --primary-foreground: 214 34% 17%;
+  --muted: 215 19% 24%;
+  --muted-foreground: 213 13% 65%;
+  --accent: 163 31% 43%;
+  --accent-foreground: 0 0% 100%;
+  --input: 215 19% 28%;
+  --ring: 35 79% 62%;
+}
+
+.font-display {
+  font-family: var(--app-font-serif);
+}
+
+.font-mono-ui {
+  font-family: var(--app-font-mono);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}

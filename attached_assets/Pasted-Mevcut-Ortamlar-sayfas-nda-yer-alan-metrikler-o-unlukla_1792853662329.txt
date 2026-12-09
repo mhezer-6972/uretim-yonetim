@@ -1,0 +1,46 @@
+Mevcut "Ortamlar" sayfasında yer alan metrikler çoğunlukla statik yapılandırma ve varlık sayılarına (Şirket, Şube, Kiracı, Çalışan vb.) odaklanıyor. Sistem yöneticileri ve operasyon ekipleri için bu sayfayı tam teşekküllü bir "Ortam Sağlığı & Operasyon İzleme Merkezi" haline getirmek adına şu ek bilgi ve modülleri dahil edebiliriz:
+
+1. Sistem Sağlığı ve Sunucu Metrikleri (System Health & Performance)
+Canlı ve Test ortamlarının anlık teknik durumunu izlemek için:
+
+CPU & RAM Kullanımı: Sunucuların anlık yük durumu (ör. %42 CPU / %68 RAM).
+
+Veritabanı Boyutu ve Bağlantı Sayısı: DB doluluk oranı ve aktif connection pool durumu.
+
+Response Time / Gecikme (Latency): API yanıt süreleri (ör. 45ms - Normal).
+
+Servis/Daemon Durumları: Arka planda çalışan servislerin (Celery, Redis, Cron Job'lar) çalışıp çalışmadığını gösteren yeşil/kırmızı durum rozetleri.
+
+2. Güvenlik ve Erişim Bilgileri (Security & Audit)
+Ortam bazlı güvenlik ve oturum takibi için:
+
+Anlık Aktif Oturum Sayısı: O anda sistemde canlı olarak işlem yapan kullanıcı sayısı (ör. Canlı: 14 Aktif Kullanıcı).
+
+Hatalı Giriş Denemeleri: Son 24 saatteki başarısız login veya şüpheli IP istekleri.
+
+SSL Sertifika Süresi: Kalan geçerlilik günü (ör. SSL: 45 gün kaldı).
+
+Aşırı Yetkili Kullanıcı Sayısı: Sistemde Admin / Süper Admin rolüne sahip kişi sayısı.
+
+3. Operasyonel ve Veri Akışı Metrikleri (Live Operations)
+Proje Kontrol Merkezi'nin işlevine yönelik operasyonel göstergeler:
+
+Kuyrukta Bekleyen İşler (Job Queue): İşlenmeyi bekleyen fatura, e-Dönüşüm, rapor veya veri senkronizasyon kuyruğu.
+
+Hata / Exception Günlüğü (Error Log Summary): Son 1 saatte fırlatılan 500 Server Error veya unhandled exception sayısı.
+
+Entegrasyon Sağlık Durumu: Mikroservislerin, ERP/ÖÖC veya banka entegrasyonlarının bağlantı durumları (ör. Logo ERP: Bağlı, E-Fatura Entegratörü: Erişilebilir).
+
+4. Veri Senkronizasyonu ve Yedekleme (Sync & Backup)
+Test ve Canlı ortamlar arasındaki ilişkiyi yönetmek için:
+
+Son Otomatik Yedek Zamanı: En son alınan DB yedeğinin tarihi, boyutu ve indirme/geri yükleme (Restore) hızlı aksiyon butonu.
+
+Test Ortamı Senkronizasyon Durumu: Test ortamının canlı veriden ne zaman klonlandığı (ör. Canlı verisi en son 3 gün önce klonlandı).
+
+5. Sürüm ve Dağıtım Detayları (Deployment & Versioning)
+Geliştirme ve yayına alma takibi için:
+
+Aktif Versiyon / Commit ID: Ortamda çalışan kodun versiyonu (ör. v2.4.1 (Commit #a8f3b9)).
+
+Son Deployment Tarihi ve Yapan Kişi: Ortama en son ne zaman kod gönderildiği ve kimin dağıttığı.

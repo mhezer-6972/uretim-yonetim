@@ -1,0 +1,76 @@
+import xml.etree.ElementTree as ET
+import urllib.request
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+# Sisteminizi korumak için belirlediğiniz gizli anahtar
+GIZLI_ANAHTAR = "687302bd94bceb595dfea79b20f4b884a25c52a80a0d560d"
+
+def tcmb_doviz_kurlarini_cek():
+    """TCMB'den güncel kurları çeken yardımcı fonksiyon"""
+    tcmb_url = "http://www.tcmb.gov.tr/kurlar/today.xml"
+    
+    try:
+        # XML verisini internetten çek
+        response = urllib.request.urlopen(tcmb_url)
+        xml_data = response.read()
+        
+        # XML'i ayrıştır (Parse et)
+        root = ET.fromstring(xml_data)
+        
+        doviz_listesi = []
+        
+        for currency in root.findall('Currency'):
+            kod = currency.get('CurrencyCode')
+            # Sadece USD ve EUR gibi ana para birimlerini veya tamamını alabilirsiniz
+            if kod in ['USD', 'EUR', 'GBP']: 
+                isim = currency.find('CurrencyName').text
+                alis = currency.find('ForexBuying').text
+                satis = currency.find('ForexSelling').text
+                
+                doviz_listesi.append({
+                    "kod": kod,
+                    "isim": isim,
+                    "alis": alis,
+                    "satis": satis
+                })
+                
+        return {"durum": "basarili", "kurlar": doviz_listesi}
+        
+    except Exception as e:
+        return {"durum": "hata", "mesaj": str(e)}
+
+@app.route('/gorev', methods=['GET', 'POST'])
+def gorev_yonetimi():
+    gorev_adi = request.args.get('is')
+    gelen_anahtar = request.args.get('anahtar')
+
+    if gelen_anahtar != GIZLI_ANAHTAR:
+        return jsonify({"durum": "hata", "mesaj": "Yetkisiz erişim! Geçersiz anahtar."}), 401
+
+    if gorev_adi == "doviz":
+        # TCMB fonksiyonunu çağır
+        sonuc = tcmb_doviz_kurlarini_cek()
+        
+        if sonuc["durum"] == "basarili":
+            # (İsteğe bağlı) Burada veritabanı kayıt işlemlerinizi yapabilirsiniz
+            # ornek: veritabani_kur_kaydet(sonuc["kurlar"])
+            
+            return jsonify({
+                "durum": "basarili", 
+                "mesaj": "Döviz kurları TCMB'den çekildi.",
+                "veriler": sonuc["kurlar"]
+            }), 200
+        else:
+            return jsonify({
+                "durum": "hata", 
+                "mesaj": "TCMB'den veri çekilirken hata oluştu.",
+                "detay": sonuc["mesaj"]
+            }), 500
+            
+    else:
+        return jsonify({"durum": "hata", "mesaj": "Geçersiz görev parametresi!"}), 400
+
+if __name__ == '__main__':
+    app.run(debug=True)

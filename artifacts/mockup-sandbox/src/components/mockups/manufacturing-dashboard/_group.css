@@ -1,0 +1,38 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+  --background: 210 35% 95%;
+  --foreground: 215 37% 19%;
+  --border: 211 25% 87%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 37% 19%;
+  --muted: 210 29% 92%;
+  --muted-foreground: 214 16% 48%;
+  --primary: 198 69% 40%;
+  --primary-foreground: 0 0% 100%;
+  --radius: .45rem;
+  --app-font-sans: "DM Sans", sans-serif;
+  --app-font-serif: "Space Grotesk", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--app-font-sans); }
+.legacy-panel {
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  background: hsl(var(--card));
+  box-shadow: 0 2px 8px hsl(215 39% 20% / .05);
+}
+.mock-muted { color: hsl(var(--muted-foreground)); }
+.mock-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: hsl(var(--primary));
+  color: white;
+  font: 600 12px var(--app-font-sans);
+}

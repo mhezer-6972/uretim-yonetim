@@ -1,0 +1,20 @@
+Görseldeki menü yapısına uygun olarak, Admin (Yönetici) ve Normal Kullanıcı (Operatör / Saha Çalışanı) arasındaki yetki dağılımı ve menü görünürlüğü şu şekilde kurgulanabilir: 
+1. Admin (Sistem Yöneticisi / Fabrika Müdürü) Yetkileri
+Admin kullanıcısı, sistemin tüm yapılandırmasına ve finansal verilerine hakim olan roldür.
+•	Görünürlük: Sol menüdeki Genel, Üretim, Ticari ve Sistem kategorilerinin altındaki tüm menülere (Dashboard'dan Ayarlara kadar) tam erişim sağlar. 
+•	Yetkiler: Sipariş oluşturma, planlama yapma (MRP), reçete tanımlama, yeni kullanıcı (organizasyon) ekleme, finansal kayıtları (cari/fatura) görme ve sistem ayarlarını değiştirme gibi tüm (Okuma, Yazma, Güncelleme, Silme) işlemlerini yapabilir. 
+2. Normal Kullanıcı (Operatör / Üretim Personeli) Yetkileri
+Normal kullanıcı, sadece kendi günlük görevlerini yerine getirmek için ihtiyaç duyduğu ekranları görmelidir. Finansal veriler, maliyetler, şirket içi ayarlar ve stratejik planlama ekranları bu rolden gizlenmelidir.
+✅ Normal Kullanıcının Görmesi Gereken Menüler (Açık Olanlar)
+•	GENEL > Dashboard: Kendi iş yükünü, günlük hedeflerini veya genel üretim ritmini görebileceği sadeleştirilmiş bir özet ekran. 
+•	ÜRETİM > İş Emirleri: Üretim sahasında yapması gereken görevleri görebilmesi ve iş emri durumunu (başladı, bitti) güncelleyebilmesi için gereklidir. 
+•	ÜRETİM > Operasyonlar: İş istasyonlarında işlem sürelerini girmek, fire veya üretim adedi bildirmek için kullanılan ana çalışma ekranı. 
+•	TİCARİ > Stok / Depo: (Okuma yetkisiyle) Üretim sırasında bir malzemenin hangi rafta olduğunu aramak veya barkod okutmak için açık bırakılabilir. 
+•	(Opsiyonel) Sevkiyat & Kalite Kontrol: Sadece o departmanda çalışan personellere (örneğin sevkiyat elemanına sadece sevkiyat menüsü) özel yetkiyle açılmalıdır. 
+❌ Normal Kullanıcının Görmemesi Gereken Menüler (Gizli Olanlar)
+•	ÜRETİM > Siparişler ve Planlama / MRP: Müşteri siparişleri ve üretim planlaması yöneticilerin ve planlama departmanının işidir. 
+•	ÜRETİM > Stok Reçeteleri ve MRP Reçeteleri: Ürün ağaçları (BOM) ve malzeme ihtiyaç formülleri standart kullanıcı tarafından değiştirilmemelidir. 
+•	ÜRETİM > Üretim Tanımları (YAKINDA): İş istasyonu, vardiya ve kapasite ayarlarını içerdiği için gizlenmelidir. 
+•	TİCARİ > Cari Hesaplar ve Fatura / Depo: Fiyat, fatura, tedarikçi ve müşteri finansal verileri sahada kesinlikle görünmemelidir. 
+•	SİSTEM > Organizasyon, Raporlar ve Ayarlar: Şirket hiyerarşisi, genel karlılık raporları ve uygulama temel ayarları sadece admin erişimine açık kalmalıdır.
+

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/project-control-center/"
+title = "Proje Kontrol Merkezi"
+description = "Sadece yetkili proje yöneticilerinin kullanabildiği bağımsız yönetim paneli; şirket, Test/Canlı ortamı, entegrasyon ve yönetici erişim durumlarını güvenli biçimde görüntüler."
+version = "1.0.0"
+id = "artifacts/project-control-center"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/project-control-center/" ]
+localPort = 18456
+
+[services.development]
+run = "pnpm --filter @workspace/project-control-center run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/project-control-center", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/project-control-center/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18456"
+BASE_PATH = "/project-control-center/"
