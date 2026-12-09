@@ -1,0 +1,37 @@
+modules = ["nodejs-24", "python-base-3.13", "postgresql-16"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[nix]
+channel = "stable-25_05"
+packages = ["freetype", "gumbo", "harfbuzz", "jbig2dec", "libjpeg_turbo", "mupdf", "openjpeg", "swig", "xcbuild", "postgresql_17", "mailutils"]
+
+[objectStorage]
+defaultBucketID = "replit-objstore-a6c78d76-aa15-4541-84b1-ef348ae354b1"
+
+[userenv]
+
+[userenv.production]
+GOOGLE_OAUTH_REDIRECT_URI = "https://uretim-yonetimi-uygulamasi.replit.app/api/settings/mail-integration/oauth/callback"
+
+[userenv.shared]
+PROJECT_ADMIN_ROOT_EMAIL = "muhammethezer7269@gmail.com"
+PROJECT_ADMIN_PREVIOUS_ROOT_EMAIL = "mhezer@gmail.com"
+DEMO_REQUEST_RECIPIENT = "mhezer@gmail.com"
